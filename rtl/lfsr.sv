@@ -20,10 +20,12 @@
 module lfsr
   import simon_pkg::*;
 #(
+  // initialize constants as parameters
   parameter int              WIDTH = 16,
   parameter logic [WIDTH-1:0] SEED = 16'hACE1,
   parameter logic [WIDTH-1:0] TAPS = 16'hB400   // taps 16,14,13,11
 ) (
+  // initialize input/output signals 
   input  logic             clk,
   input  logic             nrst,    // synchronous, active-low (reset when 0)
   input  logic             en,      // step when high
@@ -34,7 +36,7 @@ module lfsr
   // never allow an all-zeros seed
   localparam logic [WIDTH-1:0] SAFE_SEED = (SEED == '0) ? {{(WIDTH-1){1'b0}}, 1'b1} : SEED;
 
-  logic [WIDTH-1:0] next_state;
+  logic [WIDTH-1:0] next_state; // declares a WIDTH bit signal (defaults to 16)
 
   always_comb begin
     // combinational logic which bitwise shifts to the next state and XOR's it w/ list of bits to be flipped
@@ -43,13 +45,17 @@ module lfsr
   end
 
   always_ff @(posedge clk) begin
+    // flip flop which goes back to starting value if reset is triggered
     if (!nrst) begin
       state <= SAFE_SEED;
       light <= light_t'(SAFE_SEED % NUM_LIGHTS);
+
+    // or jumps to next state worked out above and sets the light to match the new value
     end else if (en) begin
       state <= next_state;
       light <= light_t'(next_state % NUM_LIGHTS);
     end
+    // keeps old values if en = 0 and nrst = 1
   end
 
 endmodule
