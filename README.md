@@ -1,6 +1,6 @@
 # Simon (Team 20)
 
-Simon memory game in SystemVerilog for the Digilent Basys 3 (100 MHz clock). Board I/O and pins: `docs/interface_contract.md`, `constraints/pins.xdc`. Block diagram: `docs/architecture.png` (TODO, Rutam). FSM: `docs/fsm_diagram.png` (source `docs/fsm_diagram.dot`; regenerate with `dot -Tpng -Gdpi=150 docs/fsm_diagram.dot -o docs/fsm_diagram.png`).
+Simon memory game in SystemVerilog for the Digilent Basys 3 (100 MHz clock). Board I/O and pins: `docs/interface_contract.md`, `constraints/pins.xdc`. Block diagram: `docs/architecture.png` (source `docs/architecture.dot`). FSM: `docs/fsm_diagram.png` (source `docs/fsm_diagram.dot`; regenerate with `dot -Tpng -Gdpi=150 docs/fsm_diagram.dot -o docs/fsm_diagram.png`).
 
 ## Modules and owners
 
