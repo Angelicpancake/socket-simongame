@@ -21,7 +21,7 @@ Port names follow the Digilent Basys 3 master XDC. All I/O is LVCMOS33.
 |---|---|---|---|---|---|
 | clk | 1 | in | rising edge | W5 | 100 MHz system clock |
 | btnC, btnU, btnL, btnR, btnD | 1 each | in | high (pressed = 1) | U18, T18, W19, T17, U17 | Simon buttons: `{btnC, btnU, btnL, btnR, btnD}` = lights 4:0. Bouncy: must be debounced on hardware. |
-| sw[15:0] | 16 | in | high (up = 1) | V17 ... R2 | `sw[0]` = start (rising edge), `sw[15]` = reset; others unused |
+| sw[15:0] | 16 | in | high (up = 1) | V17 ... R2 | `sw[0]` = start (rising edge), `sw[1]` = show high score, `sw[15]` = reset; others unused |
 | led[15:0] | 16 | out | high | U16 ... L1 | `led[4:0]` = Simon lights 4:0; `led[15:5]` driven 0 |
 | seg[6:0] | 7 | out | **low** | W7, W6, U8, V8, U5, V5, U7 | cathodes `{CG..CA}` = `{g,f,e,d,c,b,a}`, shared by all 4 digits |
 | dp | 1 | out | **low** | V7 | decimal point; driven 1 (off) |
@@ -65,7 +65,7 @@ The board has **4 digits sharing one set of cathodes**, so only one digit can be
 | score_display | show_hi | 1 | in | high | level | show hi_score instead of score; tie low if unused |
 | score_display | seg_2, seg_1, seg_0 | 7 each | out | low on Basys 3 (`ACTIVE_LOW=1`) | level | hundreds, tens, ones; leading zeros dark. With `MAX_SCORE = 99`, `seg_2` is always dark. |
 | score_display | hi_score[7:0] | 8 | out | - | level | largest score since reset |
-| digit mux (in `top`) | seg_1, seg_0 in; seg, an out | | | low | level | OPEN: owner TBD. Scans `an[3:0]`; digits 3-2 dark (`an` high). |
+| digit mux (in `top`, Rutam) | seg_2, seg_1, seg_0 in; seg, an out | | | low | level | `an[0..2]` show ones/tens/hundreds, `an[3]` always off; one digit per 2^`MUX_BITS` cycles (1.3 ms); `seg` and `an` registered together |
 | simon_fsm | start_press, press[4:0] | 1, 5 | in | high | 1-cycle pulse | from `btn_input`; presses only accepted while `listening` |
 | simon_fsm | rnd_light | `light_t` | in | - | level | from `lfsr` (`en` tied 1), sampled when a step is added |
 | simon_fsm | tmr_start, tmr_cycles[31:0] | 1, 32 | out | high | 1-cycle pulse | to `timer` `start` / `cycles` |
@@ -80,6 +80,5 @@ The board has **4 digits sharing one set of cathodes**, so only one digit can be
 ## Open items
 
 - **score_display reset:** uses async active-low `nrst` (`always_ff @(posedge clk, negedge nrst)`); the convention is synchronous. It works on the board because `top` releases `nrst` synchronously, but Noah should switch it to synchronous to match.
-- **timer / btn_input reset:** both use synchronous active-high `rst`, not `nrst`. `top` can connect `.rst(~nrst)`, but the contract says `nrst` (Joshua; `docs/progress.md` also says active-high `rst`).
 - **tb_utils.svh:** must now be `include`d inside the module after `clk` and `btn` are declared. `tb_lfsr`, `tb_seq_mem`, `tb_bin2bcd`, `tb_ssdec` and `tb_score_display` still include it at file scope and no longer compile (owners: move the include).
-- **digit mux:** owner TBD.
+- **tb_lfsr / tb_seq_mem waveforms:** they `$dumpfile("docs/waveforms/...")`, but `make sim` runs from `build/`, so vvp cannot open the file and the sim stops. Use `../docs/waveforms/...` or a bare file name (Aaryan).

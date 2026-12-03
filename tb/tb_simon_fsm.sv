@@ -60,7 +60,7 @@ module tb_simon_fsm;
     lfsr    rng (.clk, .nrst, .en(1'b1), .light(rnd_light), .state(lfsr_state));
     seq_mem mem (.clk, .nrst, .we(seq_we), .waddr(seq_waddr), .wdata(seq_wdata),
                  .re(1'b1), .raddr(seq_raddr), .rdata(seq_rdata), .rvalid(rvalid));
-    timer   tmr (.clk, .rst(~nrst), .start(tmr_start), .cycles(tmr_cycles),
+    timer   tmr (.clk, .nrst, .start(tmr_start), .cycles(tmr_cycles),
                  .busy(), .expire(tmr_expire));
 
     // --- Models / monitors ---
@@ -89,6 +89,13 @@ module tb_simon_fsm;
     end
 
     // --- Helpers ---
+    // Count set bits. (Icarus 13's $countones gives wrong results on DUT output nets.)
+    function automatic int ones(input logic [31:0] v);
+        int c = 0;
+        for (int i = 0; i < 32; i++) c += v[i];
+        return c;
+    endfunction
+
     light_t shown [SEQ_DEPTH];      // lights seen in the latest show
     light_t prev  [SEQ_DEPTH];      // lights seen in the previous round
 
@@ -128,7 +135,7 @@ module tb_simon_fsm;
         while (!listening) begin
             tick();
             if (lights != '0 && last == '0) begin
-                check($countones(lights) == 1, "show: lights not one-hot");
+                check(ones(32'(lights)) == 1, "show: lights not one-hot");
                 if (seen < SEQ_DEPTH) shown[seen] = idx_of(lights);
                 seen++;
             end
