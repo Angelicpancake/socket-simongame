@@ -1,16 +1,16 @@
 //------------------------------------------------------------------------------
 // Module   : simon_fsm
 // Owner    : Rutam
-// Reviewer : <decide>
+// Reviewer : <decide: not Rutam>
 // Status   : WIP   [WIP | TB passing | Integrated]
-// Last edit: 2026-11-16
+// Last edit: 2026-12-03
 //
 // Description:
 //   Moore FSM controlling the game: show sequence, wait for input, check, score, game over.
 //
 // Interface (see docs/interface_contract.md):
 //   clk          in   1   system clock
-//   nrst         in   1   reset (sync/async: <decide>)
+//   nrst         in   1   reset, active low, synchronous
 //   (rest) <TBD by owner>
 //
 // Parameters:

@@ -13,9 +13,8 @@
 /rtl/ssdec.sv            @DecodedXR
 /tb/tb_bin2bcd.sv        @DecodedXR
 /tb/tb_ssdec.sv          @DecodedXR
-# score_keep: Noah or Rutam (decide)
-/rtl/score_keep.sv       @DecodedXR
-/tb/tb_score_keep.sv     @DecodedXR
+/rtl/score_keep.sv       @rutamt
+/tb/tb_score_keep.sv     @rutamt
 /rtl/simon_fsm.sv        @rutamt
 /rtl/top.sv              @rutamt
 /rtl/simon_pkg.sv        @rutamt
