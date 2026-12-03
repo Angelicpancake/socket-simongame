@@ -39,13 +39,16 @@ The board has **4 digits sharing one set of cathodes**, so only one digit can be
 | btn_input | start_sw | 1 | in | high | level | raw `sw[0]` |
 | btn_input | press[4:0] | 5 | out | high | 1-cycle pulse | synchronized, debounced (`DEBOUNCE_MS` param, 0 in sim), rising-edge detected |
 | btn_input | start_press | 1 | out | high | 1-cycle pulse | rising edge of `start_sw` (synchronized, debounced) |
-| timer | TBD | | | | | Joshua. 100 MHz = 10 ns per cycle; derive counts from `CLK_HZ`. |
+| timer | start | 1 | in | high | 1-cycle pulse | load `cycles` and (re)start; a restart cancels the old count |
+| timer | cycles[31:0] | 32 | in | - | level | delay in clock cycles, sampled with `start`; 0 is treated as 1 |
+| timer | busy | 1 | out | high | level | count in progress |
+| timer | expire | 1 | out | high | 1-cycle pulse | N clock edges after the `start` edge |
 | lfsr | en | 1 | in | high | level | step once per cycle while high; tie 1 to free-run |
 | lfsr | light | `light_t` (3) | out | - | level | registered, always `state % NUM_LIGHTS` (0..4) |
 | lfsr | state[15:0] | 16 | out | - | level | raw LFSR state, debug/testbench only |
 | lfsr | (params) SEED, TAPS, WIDTH | | | | | defaults `16'hACE1`, `16'hB400`, 16 |
 | seq_mem | we | 1 | in | high | level | write `wdata` to `waddr` on the rising edge |
-| seq_mem | waddr[6:0], raddr[6:0] | 7 each | in | - | level | `DEPTH = 128` entries (covers `MAX_SCORE` rounds) |
+| seq_mem | waddr[6:0], raddr[6:0] | 7 each | in | - | level | `SEQ_AW` bits; `DEPTH = SEQ_DEPTH = 128` entries (covers `MAX_SCORE` rounds) |
 | seq_mem | wdata | `light_t` | in | - | level | |
 | seq_mem | re | 1 | in | high | level | optional; tie 1 if unused |
 | seq_mem | rdata | `light_t` | out | - | level | registered, **1-cycle read latency**; read-first on same-address write |
@@ -63,11 +66,20 @@ The board has **4 digits sharing one set of cathodes**, so only one digit can be
 | score_display | seg_2, seg_1, seg_0 | 7 each | out | low on Basys 3 (`ACTIVE_LOW=1`) | level | hundreds, tens, ones; leading zeros dark. With `MAX_SCORE = 99`, `seg_2` is always dark. |
 | score_display | hi_score[7:0] | 8 | out | - | level | largest score since reset |
 | digit mux (in `top`) | seg_1, seg_0 in; seg, an out | | | low | level | OPEN: owner TBD. Scans `an[3:0]`; digits 3-2 dark (`an` high). |
-| simon_fsm | TBD | | | | | Rutam |
+| simon_fsm | start_press, press[4:0] | 1, 5 | in | high | 1-cycle pulse | from `btn_input`; presses only accepted while `listening` |
+| simon_fsm | rnd_light | `light_t` | in | - | level | from `lfsr` (`en` tied 1), sampled when a step is added |
+| simon_fsm | tmr_start, tmr_cycles[31:0] | 1, 32 | out | high | 1-cycle pulse | to `timer` `start` / `cycles` |
+| simon_fsm | tmr_expire | 1 | in | high | 1-cycle pulse | from `timer` `expire` |
+| simon_fsm | seq_we, seq_waddr, seq_wdata | 1, 7, `light_t` | out | high | level | to `seq_mem` write port |
+| simon_fsm | seq_raddr / seq_rdata | 7 / `light_t` | out / in | - | level | to / from `seq_mem` read port (`re` tied 1); FSM allows the 1-cycle latency |
+| simon_fsm | score_clr, score_inc | 1 each | out | high | 1-cycle pulse | to `score_keep` `clr` / `inc` |
+| simon_fsm | lights[4:0] | 5 | out | high | level | to `led[4:0]`: one-hot while showing, all on at game over |
+| simon_fsm | listening, game_over, win | 1 each | out | high | level | status: waiting for a press / in game over / last game won |
+| simon_fsm | (params) MAX_ROUNDS, ON_CYC, GAP_CYC, PAUSE_CYC, TIMEOUT_CYC | | | | | defaults 99, 500 ms, 250 ms, 1 s, 3 s at `CLK_HZ` |
 
 ## Open items
 
 - **score_display reset:** uses async active-low `nrst` (`always_ff @(posedge clk, negedge nrst)`); the convention is synchronous. It works on the board because `top` releases `nrst` synchronously, but Noah should switch it to synchronous to match.
-- **btn_input header:** still lists `pb[16:0]`; it should use `btn[4:0]` + `start_sw` as above (Joshua).
-- **timer:** interface still TBD (Joshua).
+- **timer / btn_input reset:** both use synchronous active-high `rst`, not `nrst`. `top` can connect `.rst(~nrst)`, but the contract says `nrst` (Joshua; `docs/progress.md` also says active-high `rst`).
+- **tb_utils.svh:** must now be `include`d inside the module after `clk` and `btn` are declared. `tb_lfsr`, `tb_seq_mem`, `tb_bin2bcd`, `tb_ssdec` and `tb_score_display` still include it at file scope and no longer compile (owners: move the include).
 - **digit mux:** owner TBD.
