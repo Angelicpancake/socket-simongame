@@ -5,7 +5,6 @@
 // Done when: exhaustive 0-255 matches reference
 //------------------------------------------------------------------------------
 
-`include "tb_utils.svh"
 
 module tb_bin2bcd;
 
