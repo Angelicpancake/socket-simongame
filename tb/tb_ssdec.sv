@@ -5,7 +5,6 @@
 // Done when: all 10 digits (and blank) match the expected segment patterns
 //------------------------------------------------------------------------------
 
-`include "tb_utils.svh"
 
 module tb_ssdec;
 

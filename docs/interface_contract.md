@@ -79,6 +79,4 @@ The board has **4 digits sharing one set of cathodes**, so only one digit can be
 
 ## Open items
 
-- **score_display reset:** uses async active-low `nrst` (`always_ff @(posedge clk, negedge nrst)`); the convention is synchronous. It works on the board because `top` releases `nrst` synchronously, but Noah should switch it to synchronous to match.
-- **tb_utils.svh:** must now be `include`d inside the module after `clk` and `btn` are declared. `tb_lfsr`, `tb_seq_mem`, `tb_bin2bcd`, `tb_ssdec` and `tb_score_display` still include it at file scope and no longer compile (owners: move the include).
 - **tb_lfsr / tb_seq_mem waveforms:** they `$dumpfile("docs/waveforms/...")`, but `make sim` runs from `build/`, so vvp cannot open the file and the sim stops. Use `../docs/waveforms/...` or a bare file name (Aaryan).

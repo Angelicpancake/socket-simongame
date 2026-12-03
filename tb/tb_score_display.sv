@@ -6,7 +6,6 @@
 //            high score held across a lower-scoring game, shown, cleared by reset
 //------------------------------------------------------------------------------
 
-`include "tb_utils.svh"
 
 module tb_score_display;
 

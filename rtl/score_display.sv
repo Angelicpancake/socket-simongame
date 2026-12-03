@@ -3,7 +3,7 @@
 // Owner    : Noah
 // Reviewer : Rutam
 // Status   : TB passing   [WIP | TB passing | Integrated]
-// Last edit: 2026-11-16
+// Last edit: 2026-12-03
 //
 // Description:
 //   Binary score to decimal on three seven-segment digits, leading zeros
@@ -12,7 +12,7 @@
 //
 // Interface (see docs/interface_contract.md):
 //   clk          in   1   system clock
-//   nrst         in   1   reset, active low, async
+//   nrst         in   1   reset, active low, synchronous
 //   score        in   8   binary score (from score_keep)
 //   show_hi      in   1   high shows hi_score instead of score
 //   seg_2/1/0    out  7   hundreds / tens / ones, {g,f,e,d,c,b,a}
@@ -42,7 +42,7 @@ module score_display #(
 logic [7:0]  shown;
 logic [11:0] bcd;
 
-always_ff @(posedge clk, negedge nrst) begin
+always_ff @(posedge clk) begin
     if (!nrst)
         hi_score <= 8'd0;
     else if (score > hi_score)
