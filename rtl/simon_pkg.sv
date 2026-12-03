@@ -22,4 +22,8 @@ package simon_pkg;
     // Score: rounds completed, saturates at MAX_SCORE (fits two display digits)
     localparam int MAX_SCORE  = 99;
     localparam int SCORE_W    = 8;                      // width of score / bin2bcd input
+
+    // Sequence memory (seq_mem default DEPTH): one entry per round
+    localparam int SEQ_DEPTH  = 128;
+    localparam int SEQ_AW     = $clog2(SEQ_DEPTH);      // 7-bit seq_mem address
 endpackage
