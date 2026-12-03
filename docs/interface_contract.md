@@ -9,10 +9,13 @@ Shared constants live in `rtl/simon_pkg.sv`.
 | all | rst | 1 | in | high | level | sync reset; mapped to `sw[15]` (or `btnC` if using 4 lights) |
 | btn_input | btn[4:0] | 5 | in | high | level | Basys 3 buttons: `{btnC, btnU, btnL, btnR, btnD}` = lights 4:0 |
 | btn_input | start_sw | 1 | in | high | level | mapped to `sw[0]` (start trigger on rising edge) |
-| btn_input | press[4:0] | 5 | out | high | 1-cycle pulse | debounced & synchronized |
+| btn_input | press[4:0] | 5 | out | high | 1-cycle pulse | debounced & synchronized; one-hot, lowest index wins on simultaneous presses; 3-clk latency (DEBOUNCE_MS=0) |
 | btn_input | start_press | 1 | out | high | 1-cycle pulse | edge-detected from `start_sw` |
 | top / lights | led[4:0] | 5 | out | high | level | mapped to `led[4:0]` for Simon output lights |
-| timer | TBD | | | | | Joshua (note: 100 MHz = 10 ns period) |
+| timer | start | 1 | in | high | 1-cycle pulse | load `cycles` and (re)start; restart mid-count discards the old count |
+| timer | cycles[31:0] | 32 | in | - | level | delay N in clocks (0 treated as 1); sampled on `start`. 100 MHz = 10 ns period, so ms = `CLK_HZ/1000*ms` |
+| timer | busy | 1 | out | high | level | high while counting |
+| timer | expire | 1 | out | high | 1-cycle pulse | registered; first visible N edges after the edge where `start` was sampled |
 | lfsr | TBD | | | | | Aaryan |
 | seq_mem | TBD (read latency) | | | | | Aaryan |
 | score_keep | TBD | | | | | Noah/Rutam |
