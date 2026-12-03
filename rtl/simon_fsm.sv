@@ -59,11 +59,11 @@
 module simon_fsm
     import simon_pkg::*;
 #(
-    parameter int MAX_ROUNDS  = MAX_SCORE,
-    parameter int ON_CYC      = CLK_HZ / 2,
-    parameter int GAP_CYC     = CLK_HZ / 4,
-    parameter int PAUSE_CYC   = CLK_HZ,
-    parameter int TIMEOUT_CYC = CLK_HZ * 3
+    parameter int MAX_ROUNDS  = simon_pkg::MAX_SCORE,
+    parameter int ON_CYC      = simon_pkg::CLK_HZ / 2,
+    parameter int GAP_CYC     = simon_pkg::CLK_HZ / 4,
+    parameter int PAUSE_CYC   = simon_pkg::CLK_HZ,
+    parameter int TIMEOUT_CYC = simon_pkg::CLK_HZ * 3
 ) (
     input  logic                  clk,
     input  logic                  nrst,         // synchronous, active low
