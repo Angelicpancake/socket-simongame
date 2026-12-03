@@ -12,7 +12,7 @@
 //   4. Staggered presses (btn[2] then btn[0] a few cycles later) -> both reported
 //   5. start_sw rising edge -> one start_press; release + re-assert -> second pulse
 //   6. Pulses are 1 cycle wide and latency is 3 clock edges
-//   7. rst mid-hold clears outputs (a button still held after reset re-triggers once;
+//   7. nrst mid-hold clears outputs (a button still held after reset re-triggers once;
 //      outputs are idle again after release)
 //------------------------------------------------------------------------------
 
@@ -20,7 +20,7 @@
 
 module tb_btn_input;
     logic       clk = 0;
-    logic       rst = 1;
+    logic       nrst = 0;
     logic [4:0] btn = '0;
     logic       start_sw = 0;
     logic [4:0] press_o;      // DUT output (named press_o: `press` is the tb_utils task)
@@ -31,7 +31,7 @@ module tb_btn_input;
     `include "tb_utils.svh"
 
     btn_input #(.DEBOUNCE_MS(0)) dut (
-        .clk(clk), .rst(rst), .btn(btn), .start_sw(start_sw),
+        .clk(clk), .nrst(nrst), .btn(btn), .start_sw(start_sw),
         .press(press_o), .start_press(start_o)
     );
 
@@ -80,7 +80,7 @@ module tb_btn_input;
 
         // ---- reset -------------------------------------------------------
         repeat (4) @(posedge clk);
-        #1 rst = 0;
+        #1 nrst = 1;
         repeat (4) @(posedge clk);
         check(press_o == 5'd0 && !start_o, "outputs idle after reset");
 
@@ -152,9 +152,9 @@ module tb_btn_input;
         // ---- 7. reset mid-hold ------------------------------------------------
         clear_counts();
         @(posedge clk); #1 btn[0] = 1;
-        @(posedge clk); #1 rst = 1;             // reset before the pulse emerges
+        @(posedge clk); #1 nrst = 0;             // reset before the pulse emerges
         repeat (5) @(posedge clk);
-        #1 rst = 0;
+        #1 nrst = 1;
         repeat (5) @(posedge clk);
         #1 btn = '0;
         repeat (10) @(posedge clk);

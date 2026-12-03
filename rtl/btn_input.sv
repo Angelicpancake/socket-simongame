@@ -2,7 +2,7 @@
 // Module   : btn_input
 // Owner    : Joshua
 // Reviewer : Rutam
-// Status   : WIP   [WIP | TB passing | Integrated]
+// Status   : TB passing   [WIP | TB passing | Integrated]
 // Last edit: 2026-12-03
 //
 // Description:
@@ -13,7 +13,7 @@
 //
 // Interface (see docs/interface_contract.md):
 //   clk          in   1   system clock (rising edge)
-//   rst          in   1   synchronous, active-high reset
+//   nrst         in   1   synchronous, active-low reset
 //   btn[4:0]     in   5   raw async buttons, active high; btn[i] = light i
 //   start_sw     in   1   raw async start switch (sw[0]); rising edge = start
 //   press[4:0]   out  5   1-cycle registered pulse per light button (one-hot)
@@ -48,7 +48,7 @@ module btn_input
     parameter int DEBOUNCE_MS = 0
 ) (
     input  logic       clk,
-    input  logic       rst,           // synchronous, active-high
+    input  logic       nrst,           // synchronous, active-low
     input  logic [4:0] btn,           // raw async light buttons
     input  logic       start_sw,      // raw async start switch
     output logic [4:0] press,         // 1-cycle pulse, lowest index wins
@@ -67,7 +67,7 @@ module btn_input
     assign raw = {start_sw, btn};
 
     always_ff @(posedge clk) begin
-        if (rst) begin
+        if (!nrst) begin
             sync_q1 <= '0;
             sync_q2 <= '0;
         end else begin
@@ -91,7 +91,7 @@ module btn_input
 
             for (genvar i = 0; i < N_IN; i++) begin : g_ch
                 always_ff @(posedge clk) begin
-                    if (rst) begin
+                    if (!nrst) begin
                         stable[i] <= 1'b0;
                         cnt[i]    <= '0;
                     end else if (sync_q2[i] == stable[i]) begin
@@ -114,7 +114,7 @@ module btn_input
     logic [N_IN-1:0] clean_prev, rise;
 
     always_ff @(posedge clk) begin
-        if (rst) clean_prev <= '0;
+        if (!nrst) clean_prev <= '0;
         else     clean_prev <= clean;
     end
 
@@ -126,7 +126,7 @@ module btn_input
     assign rise_btn = rise[4:0];
 
     always_ff @(posedge clk) begin
-        if (rst) begin
+        if (!nrst) begin
             press       <= '0;
             start_press <= 1'b0;
         end else begin
