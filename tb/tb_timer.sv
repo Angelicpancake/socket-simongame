@@ -14,7 +14,7 @@
 //   3. Restart mid-count: only one expire, N edges after the SECOND start
 //   4. Restart on the final cycle: old count cancelled, no early expire
 //   5. Back-to-back runs after expire
-//   6. rst mid-count cancels with no expire
+//   6. nrst mid-count cancels with no expire
 //   7. Idle timer stays quiet (no expire without a start)
 //------------------------------------------------------------------------------
 
@@ -22,7 +22,7 @@
 
 module tb_timer;
     logic        clk = 0;
-    logic        rst = 1;
+    logic        nrst = 0;
     logic        start = 0;
     logic [31:0] cycles = 0;
     logic        busy, expire;
@@ -34,7 +34,7 @@ module tb_timer;
 
     `include "tb_utils.svh"
 
-    timer dut (.clk(clk), .rst(rst), .start(start), .cycles(cycles),
+    timer dut (.clk(clk), .nrst(nrst), .start(start), .cycles(cycles),
                .busy(busy), .expire(expire));
 
     int edge_cnt;                     // clock edges since start was sampled
@@ -98,7 +98,7 @@ module tb_timer;
 
         // ---- reset -------------------------------------------------------
         repeat (4) @(posedge clk);
-        #1 rst = 0;
+        #1 nrst = 1;
         repeat (4) @(posedge clk);
         #1;
         check(expire === 1'b0 && busy === 1'b0, "idle after reset");
@@ -162,17 +162,17 @@ module tb_timer;
         run_and_check(4);
         run_and_check(4);
 
-        // ---- 6. rst mid-count ---------------------------------------------------------
+        // ---- 6. nrst mid-count ---------------------------------------------------------
         begin
             int base_cnt;
             base_cnt = expire_cnt;
             do_start(10);
             tick(3);
-            @(posedge clk); #1 rst = 1;
-            @(posedge clk); #1 rst = 0;
-            check(busy === 1'b0 && expire === 1'b0, "rst: timer not idle");
+            @(posedge clk); #1 nrst = 0;
+            @(posedge clk); #1 nrst = 1;
+            check(busy === 1'b0 && expire === 1'b0, "nrst: timer not idle");
             repeat (20) @(posedge clk);
-            check(expire_cnt == base_cnt, "rst: cancelled count still expired");
+            check(expire_cnt == base_cnt, "nrst: cancelled count still expired");
         end
 
         tb_finish("tb_timer");

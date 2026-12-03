@@ -37,12 +37,12 @@ The board has **4 digits sharing one set of cathodes**, so only one digit can be
 | all clocked | nrst | 1 | in | low | level | synchronous reset, from `top` (see conventions) |
 | btn_input | btn[4:0] | 5 | in | high | level | raw `{btnC, btnU, btnL, btnR, btnD}` = lights 4:0, asynchronous to `clk` |
 | btn_input | start_sw | 1 | in | high | level | raw `sw[0]` |
-| btn_input | press[4:0] | 5 | out | high | 1-cycle pulse | synchronized, debounced (`DEBOUNCE_MS` param, 0 in sim), rising-edge detected |
+| btn_input | press[4:0] | 5 | out | high | 1-cycle pulse | synchronized, debounced (`DEBOUNCE_MS` param, 0 in sim), rising-edge detected; one-hot, lowest index wins on simultaneous presses; 3-clk latency with `DEBOUNCE_MS = 0` |
 | btn_input | start_press | 1 | out | high | 1-cycle pulse | rising edge of `start_sw` (synchronized, debounced) |
-| timer | start | 1 | in | high | 1-cycle pulse | load `cycles` and (re)start; a restart cancels the old count |
-| timer | cycles[31:0] | 32 | in | - | level | delay in clock cycles, sampled with `start`; 0 is treated as 1 |
-| timer | busy | 1 | out | high | level | count in progress |
-| timer | expire | 1 | out | high | 1-cycle pulse | N clock edges after the `start` edge |
+| timer | start | 1 | in | high | 1-cycle pulse | load `cycles` and (re)start; a start while counting discards the old count |
+| timer | cycles[31:0] | 32 | in | - | level | delay N in clocks (0 is treated as 1), sampled on `start`. Derive from `CLK_HZ`, e.g. `CLK_HZ/1000*ms` |
+| timer | busy | 1 | out | high | level | high while counting |
+| timer | expire | 1 | out | high | 1-cycle pulse | registered; first visible N clock edges after the edge where `start` was sampled |
 | lfsr | en | 1 | in | high | level | step once per cycle while high; tie 1 to free-run |
 | lfsr | light | `light_t` (3) | out | - | level | registered, always `state % NUM_LIGHTS` (0..4) |
 | lfsr | state[15:0] | 16 | out | - | level | raw LFSR state, debug/testbench only |
