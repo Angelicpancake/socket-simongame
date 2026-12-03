@@ -16,7 +16,14 @@ Shared constants live in `rtl/simon_pkg.sv`.
 | lfsr | TBD | | | | | Aaryan |
 | seq_mem | TBD (read latency) | | | | | Aaryan |
 | score_keep | TBD | | | | | Noah/Rutam |
-| bin2bcd | TBD | | | | | Noah |
-| ssdec | seg[6:0] | 7 | out | low | level | active-low cathodes `{CG..CA}` for Basys 3 7-seg |
-| ssdec | an[3:0] | 4 | out | low | level | active-low digit anodes (time-multiplexed) |
+| bin2bcd | bin[7:0] | 8 | in | - | level | binary score 0-255; combinational, no clk/rst |
+| bin2bcd | bcd[11:0] | 12 | out | - | level | {hundreds, tens, ones}; two-digit board uses bcd[7:0] |
+| ssdec | digit[3:0] | 4 | in | - | level | BCD digit; 10-15 give a dark digit; combinational, no clk/rst |
+| ssdec | blank | 1 | in | high | level | forces the digit dark |
+| ssdec | seg[6:0] | 7 | out | low on Basys 3 (set ACTIVE_LOW=1) | level | {g,f,e,d,c,b,a} = cathodes {CG..CA} |
+| top | an[3:0] | 4 | out | low | level | active-low digit anodes (time-multiplexed). OPEN: no mux module yet; owner TBD |
+| score_display | score[7:0] | 8 | in | - | level | optional wrapper (bin2bcd + 3 ssdec + high score), see docs/display.md |
+| score_display | show_hi | 1 | in | high | level | show hi_score instead of score; tie low if unused |
+| score_display | seg_2, seg_1, seg_0 | 7 each | out | low on Basys 3 (set ACTIVE_LOW=1) | level | hundreds, tens, ones; leading zeros dark; feed the an[3:0] mux |
+| score_display | hi_score[7:0] | 8 | out | - | level | largest score since reset. OPEN: uses async active-low nrst, contract says sync active-high rst |
 | simon_fsm | TBD | | | | | Rutam |
