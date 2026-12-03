@@ -1,6 +1,6 @@
 # Simon (Team 20)
 
-Simon memory game in SystemVerilog. Block diagram: `docs/architecture.png` (TODO, Rutam). FSM: `docs/fsm_diagram.png` (TODO, Rutam).
+Simon memory game in SystemVerilog for the Digilent Basys 3 (100 MHz clock). Board I/O and pins: `docs/interface_contract.md`, `constraints/pins.xdc`. Block diagram: `docs/architecture.png` (TODO, Rutam). FSM: `docs/fsm_diagram.png` (TODO, Rutam).
 
 ## Modules and owners
 
@@ -9,8 +9,8 @@ Simon memory game in SystemVerilog. Block diagram: `docs/architecture.png` (TODO
 | timer, btn_input, tb_utils.svh | Joshua | tb_timer, tb_btn_input | WIP |
 | lfsr, seq_mem | Aaryan | tb_lfsr, tb_seq_mem | WIP |
 | bin2bcd, ssdec, score_display | Noah | tb_bin2bcd, tb_ssdec, tb_score_display | TB passing |
-| score_keep | Noah or Rutam (decide now) | tb_score_keep | WIP |
-| simon_fsm, top, golden test | Rutam | tb_simon_fsm, tb_top_golden | WIP |
+| score_keep | Rutam | tb_score_keep | WIP |
+| simon_fsm, top, golden test, pins.xdc | Rutam | tb_simon_fsm, tb_top_golden | WIP |
 
 Every `.sv` file starts with a header block (owner, reviewer, status, interface, done-when). Keep `Status` current.
 
@@ -18,6 +18,7 @@ Every `.sv` file starts with a header block (owner, reviewer, status, interface,
 
     make sim MOD=timer     # one module
     make sim_all           # every testbench
+    make sim_top           # golden test (top + tb_top_golden)
     make waves MOD=timer   # open waveform
 
 Requires Icarus Verilog (`iverilog`) and GTKWave.

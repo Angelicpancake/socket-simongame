@@ -3,16 +3,23 @@
 // Owner    : Rutam (shared; changes go through docs/interface_contract.md first)
 // Reviewer : all
 // Status   : WIP
-// Last edit: 2026-11-16
+// Last edit: 2026-12-03
 //
 // Description:
 //   Source of truth for shared constants. Nobody hardcodes 5 or 16 in a module.
+//   Target board: Digilent Basys 3 (100 MHz oscillator on pin W5).
 //------------------------------------------------------------------------------
 
 package simon_pkg;
-    // TODO(Rutam): confirm values against the board
-    localparam int CLK_HZ     = 50_000_000;  // <decide>
+    // Board
+    localparam int CLK_HZ     = 100_000_000;            // Basys 3 oscillator, 10 ns period
+
+    // Lights / buttons: {btnC, btnU, btnL, btnR, btnD} = lights 4:0, shown on led[4:0]
     localparam int NUM_LIGHTS = 5;
     localparam int LIGHT_W    = $clog2(NUM_LIGHTS);
-    typedef logic [LIGHT_W-1:0] light_t;     // light index encoding 0..NUM_LIGHTS-1
+    typedef logic [LIGHT_W-1:0] light_t;                // light index 0..NUM_LIGHTS-1
+
+    // Score: rounds completed, saturates at MAX_SCORE (fits two display digits)
+    localparam int MAX_SCORE  = 99;
+    localparam int SCORE_W    = 8;                      // width of score / bin2bcd input
 endpackage
