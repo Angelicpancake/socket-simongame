@@ -2,7 +2,7 @@
 // Module   : timer
 // Owner    : Joshua
 // Reviewer : Rutam
-// Status   : WIP   [WIP | TB passing | Integrated]
+// Status   : TB passing   [WIP | TB passing | Integrated]
 // Last edit: 2026-12-03
 //
 // Description:
@@ -13,7 +13,7 @@
 //
 // Interface (see docs/interface_contract.md):
 //   clk          in   1   system clock (rising edge)
-//   rst          in   1   synchronous, active-high reset (clears everything)
+//   nrst         in   1   synchronous, active-low reset (clears everything)
 //   start        in   1   load `cycles` and (re)start counting; sampled on clk
 //   cycles[31:0] in  32   delay in clock cycles; only sampled when start = 1
 //   busy         out  1   high while a count is in progress
@@ -38,7 +38,7 @@
 //     the old count never produces an expire. `start` on the same edge the
 //     count would have finished also wins (no expire from the old count).
 //   - cycles = 0 is treated as cycles = 1 (expire after one edge).
-//   - rst clears busy/expire/count; no expire pulse comes from a cancelled count.
+//   - nrst low clears busy/expire/count; no expire pulse comes from a cancelled count.
 //
 // Testbench : tb/tb_timer.sv
 // Done when : expires after exactly N cycles; restart mid-count works; no off-by-one
@@ -46,7 +46,7 @@
 
 module timer (
     input  logic        clk,
-    input  logic        rst,      // synchronous, active-high
+    input  logic        nrst,      // synchronous, active-low
     input  logic        start,    // 1-cycle load/restart request
     input  logic [31:0] cycles,   // delay length in clock cycles
     output logic        busy,     // count in progress
@@ -62,7 +62,7 @@ module timer (
     // `expire` and `busy` are registered, so they are glitch-free and can be
     // consumed directly by the FSM without extra pipeline stages.
     always_ff @(posedge clk) begin
-        if (rst) begin
+        if (!nrst) begin
             count  <= '0;
             busy   <= 1'b0;
             expire <= 1'b0;
