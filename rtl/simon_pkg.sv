@@ -17,7 +17,8 @@ package simon_pkg;
     // Lights / buttons: {btnC, btnU, btnL, btnR, btnD} = lights 4:0, shown on led[4:0]
     localparam int NUM_LIGHTS = 5;
     localparam int LIGHT_W    = $clog2(NUM_LIGHTS);
-    typedef logic [LIGHT_W-1:0] light_t;                // light index 0..NUM_LIGHTS-1
+    typedef logic [2:0] light_t;                // light index 0..NUM_LIGHTS-1
+    // changed to prevent errors with icarus v12, is identical for 5 leds anyways - Aaryan
 
     // Score: rounds completed, saturates at MAX_SCORE (fits two display digits)
     localparam int MAX_SCORE  = 99;
