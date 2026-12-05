@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="600" viewBox="0 0 980 600" font-family="Helvetica, Arial, sans-serif">
+  <!-- Simon controls on the Basys 3: which button lights which LED. Colours: Okabe-Ito (colour-blind safe). -->
+  <rect width="980" height="600" fill="#ffffff"/>
+
+  <text x="40" y="52" font-size="26" font-weight="bold" fill="#222">Simon on the Basys 3: buttons and LEDs</text>
+  <text x="40" y="80" font-size="15" fill="#666">Each button repeats the LED of the same colour. LEDs are the 5 rightmost above the switches.</text>
+
+  <!-- ===== LED row (as on the board: led[4] left ... led[0] rightmost) ===== -->
+  <rect x="40" y="110" width="560" height="200" rx="14" fill="#f5f5f5" stroke="#d0d0d0"/>
+  <text x="60" y="140" font-size="16" font-weight="bold" fill="#444">LEDs (above the switches)</text>
+  <text x="580" y="140" font-size="13" fill="#888" text-anchor="end">board edge →</text>
+
+  <g font-size="15" text-anchor="middle">
+    <!-- led[4] / btnC -->
+    <circle cx="120" cy="210" r="34" fill="#E69F00" stroke="#7a5500" stroke-width="2"/>
+    <text x="120" y="217" font-size="22" font-weight="bold" fill="#fff">C</text>
+    <text x="120" y="268" font-weight="bold" fill="#222">led[4]</text>
+    <text x="120" y="288" font-size="12" fill="#777">5th from right</text>
+    <!-- led[3] / btnU -->
+    <circle cx="225" cy="210" r="34" fill="#56B4E9" stroke="#1f6f9c" stroke-width="2"/>
+    <text x="225" y="217" font-size="22" font-weight="bold" fill="#fff">U</text>
+    <text x="225" y="268" font-weight="bold" fill="#222">led[3]</text>
+    <text x="225" y="288" font-size="12" fill="#777">4th</text>
+    <!-- led[2] / btnL -->
+    <circle cx="330" cy="210" r="34" fill="#009E73" stroke="#00563f" stroke-width="2"/>
+    <text x="330" y="217" font-size="22" font-weight="bold" fill="#fff">L</text>
+    <text x="330" y="268" font-weight="bold" fill="#222">led[2]</text>
+    <text x="330" y="288" font-size="12" fill="#777">3rd</text>
+    <!-- led[1] / btnR -->
+    <circle cx="435" cy="210" r="34" fill="#CC79A7" stroke="#7d3c62" stroke-width="2"/>
+    <text x="435" y="217" font-size="22" font-weight="bold" fill="#fff">R</text>
+    <text x="435" y="268" font-weight="bold" fill="#222">led[1]</text>
+    <text x="435" y="288" font-size="12" fill="#777">2nd</text>
+    <!-- led[0] / btnD -->
+    <circle cx="540" cy="210" r="34" fill="#0072B2" stroke="#003d61" stroke-width="2"/>
+    <text x="540" y="217" font-size="22" font-weight="bold" fill="#fff">D</text>
+    <text x="540" y="268" font-weight="bold" fill="#222">led[0]</text>
+    <text x="540" y="288" font-size="12" fill="#777">rightmost</text>
+  </g>
+
+  <!-- ===== Button cross (bottom right of the board) ===== -->
+  <rect x="640" y="110" width="300" height="300" rx="14" fill="#f5f5f5" stroke="#d0d0d0"/>
+  <text x="660" y="140" font-size="16" font-weight="bold" fill="#444">Buttons (bottom right)</text>
+
+  <g font-size="13" text-anchor="middle">
+    <!-- Up -->
+    <rect x="755" y="160" width="70" height="70" rx="12" fill="#56B4E9" stroke="#1f6f9c" stroke-width="2"/>
+    <text x="790" y="192" font-size="22" font-weight="bold" fill="#fff">U</text>
+    <text x="790" y="214" fill="#fff">→ led[3]</text>
+    <!-- Left -->
+    <rect x="670" y="245" width="70" height="70" rx="12" fill="#009E73" stroke="#00563f" stroke-width="2"/>
+    <text x="705" y="277" font-size="22" font-weight="bold" fill="#fff">L</text>
+    <text x="705" y="299" fill="#fff">→ led[2]</text>
+    <!-- Center -->
+    <rect x="755" y="245" width="70" height="70" rx="12" fill="#E69F00" stroke="#7a5500" stroke-width="2"/>
+    <text x="790" y="277" font-size="22" font-weight="bold" fill="#fff">C</text>
+    <text x="790" y="299" fill="#fff">→ led[4]</text>
+    <!-- Right -->
+    <rect x="840" y="245" width="70" height="70" rx="12" fill="#CC79A7" stroke="#7d3c62" stroke-width="2"/>
+    <text x="875" y="277" font-size="22" font-weight="bold" fill="#fff">R</text>
+    <text x="875" y="299" fill="#fff">→ led[1]</text>
+    <!-- Down -->
+    <rect x="755" y="330" width="70" height="70" rx="12" fill="#0072B2" stroke="#003d61" stroke-width="2"/>
+    <text x="790" y="362" font-size="22" font-weight="bold" fill="#fff">D</text>
+    <text x="790" y="384" fill="#fff">→ led[0]</text>
+  </g>
+
+  <!-- ===== Reading guide ===== -->
+  <text x="40" y="350" font-size="16" font-weight="bold" fill="#444">Read it as</text>
+  <g font-size="15" fill="#222">
+    <text x="40" y="378">LED 5th from the right  →  press <tspan font-weight="bold" fill="#b37a00">Center</tspan></text>
+    <text x="40" y="402">LED 4th from the right  →  press <tspan font-weight="bold" fill="#1f6f9c">Up</tspan></text>
+    <text x="330" y="378">LED 3rd from the right  →  press <tspan font-weight="bold" fill="#00563f">Left</tspan></text>
+    <text x="330" y="402">LED 2nd from the right  →  press <tspan font-weight="bold" fill="#7d3c62">Right</tspan></text>
+    <text x="40" y="426">Rightmost LED  →  press <tspan font-weight="bold" fill="#0072B2">Down</tspan></text>
+  </g>
+
+  <!-- ===== Switches ===== -->
+  <rect x="40" y="450" width="900" height="120" rx="14" fill="#f5f5f5" stroke="#d0d0d0"/>
+  <text x="60" y="480" font-size="16" font-weight="bold" fill="#444">Switches (bottom row, up = on)</text>
+  <g font-size="14" fill="#222">
+    <rect x="62" y="498" width="22" height="44" rx="4" fill="#fff" stroke="#555"/>
+    <rect x="66" y="502" width="14" height="18" rx="2" fill="#555"/>
+    <text x="96" y="515" font-weight="bold">sw[15]  (leftmost)</text>
+    <text x="96" y="535" fill="#555">up, then down = reset</text>
+
+    <rect x="480" y="498" width="22" height="44" rx="4" fill="#fff" stroke="#555"/>
+    <rect x="484" y="502" width="14" height="18" rx="2" fill="#555"/>
+    <text x="514" y="515" font-weight="bold">sw[1]</text>
+    <text x="514" y="535" fill="#555">up = show high score</text>
+
+    <rect x="700" y="498" width="22" height="44" rx="4" fill="#fff" stroke="#555"/>
+    <rect x="704" y="502" width="14" height="18" rx="2" fill="#555"/>
+    <text x="732" y="515" font-weight="bold">sw[0]  (rightmost)</text>
+    <text x="732" y="535" fill="#555">down → up = start / replay</text>
+  </g>
+</svg>
