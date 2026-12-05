@@ -2,3 +2,8 @@ build/
 *.vcd
 *.vvp
 !docs/waveforms/*.vcd
+.Xil/
+*.jou
+vivado*.log
+usage_statistics_webtalk.*
+.DS_Store
