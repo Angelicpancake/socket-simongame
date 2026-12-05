@@ -34,6 +34,8 @@ Needs Vivado (any recent version; the design uses Artix-7 part `xc7a35tcpg236-1`
 
 ### Controls
 
+![Which button repeats which LED](docs/controls.png)
+
 | Board | Does |
 |---|---|
 | `sw[15]` up | Reset (hold everything). Put it down to run. |
